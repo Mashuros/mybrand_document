@@ -1,10 +1,111 @@
 @import "tailwindcss";
 
-html,
-body {
+:root {
+  color-scheme: light;
+  --background: #f7f6f2;
+  --surface: #ffffff;
+  --foreground: #252723;
+  --muted: #6f726b;
+  --accent: #879681;
+  --accent-soft: #e8ede5;
+  --on-accent: #252723;
+  --focus: #53614f;
+  --border: #e5e5de;
+  --status-planning: #6f726b;
+  --status-progress: #53614f;
+  --status-completed: #3f684d;
+  --status-on-hold: #805d25;
+  --status-archived: #6f726b;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1d201d;
+  --surface: #272b27;
+  --foreground: #f1f0e9;
+  --muted: #a6aaa1;
+  --accent: #a5b39d;
+  --accent-soft: #343d34;
+  --on-accent: #1d201d;
+  --focus: #a5b39d;
+  --border: #3a4039;
+  --status-planning: #a6aaa1;
+  --status-progress: #a5b39d;
+  --status-completed: #a2d1ae;
+  --status-on-hold: #e8c47e;
+  --status-archived: #a6aaa1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --color-status-planning: var(--status-planning);
+  --color-status-progress: var(--status-progress);
+  --color-status-completed: var(--status-completed);
+  --color-status-on-hold: var(--status-on-hold);
+  --color-status-archived: var(--status-archived);
+  --font-editorial: var(--font-dm-serif);
+  --font-sans: var(--font-manrope);
+  --spacing-page: clamp(1.25rem, 4vw, 3rem);
+  --spacing-layout: clamp(4rem, 8vw, 6rem);
+  --spacing-grid: clamp(1rem, 2vw, 1.5rem);
+  --container-site: 75rem;
+  --container-reading: 47.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
   min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
   margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+  text-rendering: optimizeLegibility;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
