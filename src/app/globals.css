@@ -7,6 +7,7 @@
   --foreground: #252723;
   --muted: #6f726b;
   --accent: #879681;
+  --accent-emphasis: #53614f;
   --accent-soft: #e8ede5;
   --on-accent: #252723;
   --focus: #53614f;
@@ -25,6 +26,7 @@
   --foreground: #f1f0e9;
   --muted: #a6aaa1;
   --accent: #a5b39d;
+  --accent-emphasis: #a5b39d;
   --accent-soft: #343d34;
   --on-accent: #1d201d;
   --focus: #a5b39d;
@@ -42,6 +44,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-emphasis: var(--accent-emphasis);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-border: var(--border);

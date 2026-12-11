@@ -55,7 +55,7 @@ export function ThemeToggle() {
     <Button
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
       aria-pressed={theme === "dark"}
-      className="size-11 shrink-0 px-0"
+      className="min-h-11 shrink-0 gap-2 px-3"
       onClick={toggleTheme}
       variant="secondary"
     >
@@ -69,6 +69,7 @@ export function ThemeToggle() {
           </>
         )}
       </svg>
+      <span className="text-xs font-semibold">{theme === "light" ? "Dark" : "Light"}</span>
     </Button>
   );
 }
