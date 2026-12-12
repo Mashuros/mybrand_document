@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CollectionIndex } from "@/components/content/collection-index";
+import { ProjectExplorer } from "@/components/projects/project-explorer";
 import { getProjects } from "@/lib/content/loader";
 
 export const metadata: Metadata = {
@@ -8,14 +8,17 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const entries = getProjects().map(({ metadata }) => metadata);
+  const projects = getProjects().map(({ metadata }) => metadata);
   return (
-    <CollectionIndex
-      description="Work and experiments across data, technology, business, and research."
-      emptyDescription="Projects will be added when there is real work ready to share. Research belongs here as part of the project collection."
-      entries={entries}
-      label="Work & experiments"
-      title="Projects"
-    />
+    <main className="mx-auto min-h-[60vh] max-w-site px-page py-16 sm:py-24">
+      <header className="max-w-reading">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Work & experiments</p>
+        <h1 className="mt-4 font-editorial text-5xl leading-tight sm:text-6xl">Projects</h1>
+        <p className="mt-5 text-lg leading-8 text-muted">Work and experiments across data, technology, business, and research.</p>
+      </header>
+      <section aria-label="Project collection" className="mt-12 border-t border-border pt-8 sm:mt-16">
+        <ProjectExplorer projects={projects} />
+      </section>
+    </main>
   );
 }
