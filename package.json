@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/lib/content/loader.test.mts src/lib/content/render-mdx.test.mjs",
+    "test": "node --test src/lib/content/loader.test.mts src/lib/content/presentation.test.mts src/lib/content/render-mdx.test.mjs",
     "validate:content": "node scripts/validate-content.mts",
     "content:generate": "node scripts/generate-content.mts",
     "content:prepare": "npm run validate:content && npm run content:generate",
