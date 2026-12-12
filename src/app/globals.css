@@ -112,3 +112,95 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+.content-body > :first-child {
+  margin-top: 0;
+}
+
+.content-body > :last-child {
+  margin-bottom: 0;
+}
+
+.content-body h1,
+.content-body h2,
+.content-body h3,
+.content-body h4 {
+  margin: 2.5rem 0 1rem;
+  font-family: var(--font-dm-serif), serif;
+  line-height: 1.2;
+  color: var(--foreground);
+}
+
+.content-body h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.content-body h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.content-body h3 {
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+}
+
+.content-body p,
+.content-body ul,
+.content-body ol,
+.content-body blockquote,
+.content-body pre {
+  margin: 1.25rem 0;
+}
+
+.content-body ul,
+.content-body ol {
+  padding-left: 1.5rem;
+}
+
+.content-body ul {
+  list-style: disc;
+}
+
+.content-body ol {
+  list-style: decimal;
+}
+
+.content-body li + li {
+  margin-top: 0.5rem;
+}
+
+.content-body a {
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+.content-body blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1.25rem;
+  color: var(--muted);
+  font-family: var(--font-dm-serif), serif;
+  font-size: 1.35em;
+  line-height: 1.5;
+}
+
+.content-body :not(pre) > code {
+  border-radius: 0.35rem;
+  background: var(--accent-soft);
+  padding: 0.15rem 0.35rem;
+  font-size: 0.88em;
+}
+
+.content-body pre {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  padding: 1.25rem;
+  font-size: 0.85em;
+  line-height: 1.7;
+}
+
+.content-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
