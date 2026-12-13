@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import resumePdf from "@/lib/content/resume-pdf.json";
 import { Card } from "@/components/ui/card";
 import { resumeProfile } from "@/lib/content/resume-profile";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { TrackedLink } from "@/components/analytics/tracked-link";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Resume | Duy Anh",
   description: "Resume and professional summary.",
-};
+  pathname: "/resume",
+});
 
 export default function ResumePage() {
   const hasProfile = Boolean(
@@ -24,7 +27,7 @@ export default function ResumePage() {
         <h1 className="mt-4 font-editorial text-5xl leading-tight sm:text-6xl">Resume</h1>
         <p className="mt-5 text-lg leading-8 text-muted">A concise overview of education, experience, skills, and selected achievements when approved details are ready to share.</p>
       </header>
-      <div className="mt-12 max-w-4xl space-y-5 border-t border-border pt-8">
+      <div className="mt-12 max-w-4xl space-y-5 border-t border-border pt-8" data-clarity-mask="true">
         <Card>
           <h2 className="font-editorial text-2xl">Professional overview</h2>
           {resumeProfile.overview ? (
@@ -50,9 +53,9 @@ export default function ResumePage() {
 
         {!hasProfile ? <p className="text-sm text-muted">Resume information will be added as approved details are ready to share.</p> : null}
         {resumePdf.available ? (
-          <a className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-95" href={resumePdf.href} download>
+          <TrackedLink className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-95" download events={[{ name: "cv_download" }]} href={resumePdf.href}>
             Download CV <span aria-hidden="true" className="ml-2">↓</span>
-          </a>
+          </TrackedLink>
         ) : null}
       </div>
     </main>

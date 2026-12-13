@@ -3,6 +3,7 @@ import { EmptyCollection } from "@/components/content/empty-collection";
 import { SectionHeading } from "@/components/content/section-heading";
 import { Card } from "@/components/ui/card";
 import { Tag } from "@/components/ui/tag";
+import { TrackedLink } from "@/components/analytics/tracked-link";
 
 const explorations = [
   {
@@ -122,7 +123,7 @@ export default function Home() {
             <h2 className="mt-3 font-editorial text-3xl leading-tight sm:text-4xl" id="contact-title">Good questions are better shared.</h2>
             <p className="mt-4 leading-7 text-muted">If you would like to discuss an idea or explore a possible collaboration, the contact page is the place to start.</p>
           </div>
-          <Link className="inline-flex min-h-12 items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-background" href="/contact">Get in touch <span aria-hidden="true" className="ml-2">→</span></Link>
+          <TrackedLink className="inline-flex min-h-12 items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-background" events={[{ name: "contact_link_click" }]} href="/contact">Get in touch <span aria-hidden="true" className="ml-2">→</span></TrackedLink>
         </div>
       </section>
     </main>

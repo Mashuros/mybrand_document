@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { ProjectExplorer } from "@/components/projects/project-explorer";
 import { getProjects } from "@/lib/content/loader";
+import { createPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Projects | Duy Anh",
   description: "Projects, research, and experiments.",
-};
+  pathname: "/projects",
+});
 
 export default function ProjectsPage() {
   const projects = getProjects().map(({ metadata }) => metadata);

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { TrackedLink } from "@/components/analytics/tracked-link";
 
 const links = [
   ["Home", "/"],
@@ -38,14 +39,26 @@ export function PrimaryNavigation() {
       const active = isActive(pathname, href);
       return (
         <li key={href}>
-          <Link
-            aria-current={active ? "page" : undefined}
-            className={`block rounded-lg px-2 py-2 text-sm transition-colors hover:text-foreground focus-visible:outline-offset-2 ${active ? "font-semibold text-foreground" : "text-muted"}`}
-            href={href}
-            onClick={() => mobile && setOpen(false)}
-          >
-            {label}
-          </Link>
+          {href === "/contact" ? (
+            <TrackedLink
+              aria-current={active ? "page" : undefined}
+              className={`block rounded-lg px-2 py-2 text-sm transition-colors hover:text-foreground focus-visible:outline-offset-2 ${active ? "font-semibold text-foreground" : "text-muted"}`}
+              events={[{ name: "contact_link_click" }]}
+              href={href}
+              onClick={() => mobile && setOpen(false)}
+            >
+              {label}
+            </TrackedLink>
+          ) : (
+            <Link
+              aria-current={active ? "page" : undefined}
+              className={`block rounded-lg px-2 py-2 text-sm transition-colors hover:text-foreground focus-visible:outline-offset-2 ${active ? "font-semibold text-foreground" : "text-muted"}`}
+              href={href}
+              onClick={() => mobile && setOpen(false)}
+            >
+              {label}
+            </Link>
+          )}
         </li>
       );
     });

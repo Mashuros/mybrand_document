@@ -6,11 +6,13 @@ import { Tag } from "@/components/ui/tag";
 import { getLife } from "@/lib/content/loader";
 import { formatDate, formatLabel } from "@/lib/content/presentation";
 import { renderMdx } from "@/lib/content/render-mdx";
+import { createPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Life | Duy Anh",
   description: "Selected interests and experiences beyond work.",
-};
+  pathname: "/life",
+});
 
 export default async function LifePage() {
   const entries = await Promise.all(
@@ -40,7 +42,7 @@ export default async function LifePage() {
           {entries.map((entry) => {
             const hasImages = Boolean(entry.metadata.images?.length);
             return (
-            <article className={hasImages ? "grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10" : "max-w-reading"} key={entry.metadata.slug}>
+            <article className={hasImages ? "grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10" : "max-w-reading"} data-clarity-mask="true" key={entry.metadata.slug}>
               {entry.metadata.images?.length ? (
                 <div className={entry.metadata.images.length === 1 ? "grid grid-cols-1" : "grid grid-cols-2 gap-3"}>
                   {entry.metadata.images.map((image, index) => (

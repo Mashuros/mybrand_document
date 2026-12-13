@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/card";
 import { approvedContactLinks, getValidContactLinks } from "@/lib/content/contact-links";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { TrackedLink } from "@/components/analytics/tracked-link";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact | Duy Anh",
   description: "Contact and collaboration information.",
-};
+  pathname: "/contact",
+});
 
 export default function ContactPage() {
   const contact = getValidContactLinks(approvedContactLinks);
@@ -18,19 +21,19 @@ export default function ContactPage() {
         <h1 className="mt-4 font-editorial text-5xl leading-tight sm:text-6xl">Start a conversation.</h1>
         <p className="mt-5 text-lg leading-8 text-muted">A place to begin a conversation about ideas or possible collaboration.</p>
       </header>
-      <div className="mt-12 max-w-3xl border-t border-border pt-8">
+      <div className="mt-12 max-w-3xl border-t border-border pt-8" data-clarity-mask="true">
         {hasContact ? (
           <Card>
             <h2 className="font-editorial text-2xl">Get in touch</h2>
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
               {contact.email ? (
-                <li><a className="inline-flex min-h-11 items-center rounded-sm underline decoration-accent underline-offset-4" href={"mailto:" + contact.email}>Email</a></li>
+                <li><TrackedLink className="inline-flex min-h-11 items-center rounded-sm underline decoration-accent underline-offset-4" events={[{ name: "contact_link_click" }]} href={"mailto:" + contact.email}>Email</TrackedLink></li>
               ) : null}
               {contact.profiles.map((profile) => (
                 <li key={profile.href}>
-                  <a className="inline-flex min-h-11 items-center rounded-sm underline decoration-accent underline-offset-4" href={profile.href} rel="noreferrer" target="_blank">
+                  <TrackedLink className="inline-flex min-h-11 items-center rounded-sm underline decoration-accent underline-offset-4" events={[{ name: "contact_link_click" }, { name: "outbound_link_click" }]} href={profile.href} rel="noreferrer" target="_blank">
                     {profile.label} <span aria-hidden="true" className="ml-2">↗</span>
-                  </a>
+                  </TrackedLink>
                 </li>
               ))}
             </ul>

@@ -3,11 +3,13 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/content/section-heading";
 import { Card } from "@/components/ui/card";
 import { Tag } from "@/components/ui/tag";
+import { createPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "About | Duy Anh",
   description: "An introduction to Duy Anh’s interests, direction, and guiding values.",
-};
+  pathname: "/about",
+});
 
 const interests = [
   { title: "Data & analytics", detail: "Analysis, evidence, and turning information into useful insight." },

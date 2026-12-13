@@ -6,6 +6,8 @@ import { Tag } from "@/components/ui/tag";
 import { getPublishedBySlug, getThoughts } from "@/lib/content/loader";
 import { formatDate, formatLabel } from "@/lib/content/presentation";
 import { renderMdx } from "@/lib/content/render-mdx";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { AnalyticsEvent } from "@/components/analytics/analytics-provider";
 
 type ThoughtPageProps = { params: Promise<{ slug: string }> };
 
@@ -19,10 +21,12 @@ export async function generateMetadata({ params }: ThoughtPageProps): Promise<Me
   const { slug } = await params;
   const thought = getPublishedBySlug("thoughts", slug);
   if (!thought) return { title: "Thought not found | Duy Anh" };
-  return {
+  return createPageMetadata({
     title: thought.metadata.title + " | Thoughts | Duy Anh",
     description: thought.metadata.description,
-  };
+    pathname: "/thoughts/" + encodeURIComponent(thought.metadata.slug),
+    openGraphType: "article",
+  });
 }
 
 export default async function ThoughtDetailPage({ params }: ThoughtPageProps) {
@@ -38,6 +42,7 @@ export default async function ThoughtDetailPage({ params }: ThoughtPageProps) {
 
   return (
     <main className="mx-auto max-w-site px-page py-14 sm:py-20">
+      <AnalyticsEvent name="view_thought" />
       <nav aria-label="Breadcrumb" className="mb-10 text-sm text-muted">
         <Link className="rounded-sm underline decoration-accent underline-offset-4 hover:text-foreground" href="/thoughts">Thoughts</Link>
         <span aria-hidden="true" className="mx-2">/</span>
