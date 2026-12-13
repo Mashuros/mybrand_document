@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TrackedLink } from "@/components/analytics/tracked-link";
 
 export function Footer() {
   return (
@@ -7,8 +8,8 @@ export function Footer() {
         <p>Personal website</p>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            <li><Link className="hover:text-foreground" href="/resume">Resume</Link></li>
-            <li><Link className="hover:text-foreground" href="/contact">Contact</Link></li>
+            <li><Link className="inline-flex min-h-11 items-center rounded-sm hover:text-foreground" href="/resume">Resume</Link></li>
+            <li><TrackedLink className="inline-flex min-h-11 items-center rounded-sm hover:text-foreground" events={[{ name: "contact_link_click" }]} href="/contact">Contact</TrackedLink></li>
           </ul>
         </nav>
       </div>
