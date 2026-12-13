@@ -7,7 +7,7 @@ import { StatusLabel } from "@/components/ui/status-label";
 import { Tag } from "@/components/ui/tag";
 import type { Project } from "@/schemas/content/project";
 import { filterByAnyCategory, formatDate, formatLabel } from "@/lib/content/presentation";
-import { useAnalytics } from "@/components/analytics/analytics-provider";
+import { useAnalytics } from "@/components/analytics/analytics-context";
 
 type ProjectCardData = Pick<
   Project,

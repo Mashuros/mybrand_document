@@ -1,19 +1,16 @@
 "use client";
 
-import { GoogleAnalytics, sendGAEvent } from "@next/third-parties/google";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { AnalyticsContext } from "@/components/analytics/analytics-context";
 import type { AnalyticsEvent, AnalyticsEventName } from "@/lib/analytics/events";
 import { validClarityProjectId, validGaMeasurementId } from "@/lib/analytics/config";
 
 type ConsentChoice = "unset" | "granted" | "denied";
-type AnalyticsContextValue = { track: (event: AnalyticsEvent) => void };
 
 const consentKey = "duy-anh-analytics-consent";
 const consentEvent = "duy-anh-analytics-consent-change";
-const AnalyticsContext = createContext<AnalyticsContextValue>({
-  track: () => undefined,
-});
 let inMemoryChoice: ConsentChoice = "unset";
+type GoogleModule = typeof import("@next/third-parties/google");
 const gaId = validGaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
 const configuredClarityId = validClarityProjectId(process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID);
 const clarityPrivacyReviewed = process.env.NEXT_PUBLIC_CLARITY_PRIVACY_REVIEWED === "true";
@@ -56,10 +53,6 @@ function persistChoice(choice: ConsentChoice) {
   window.dispatchEvent(new Event(consentEvent));
 }
 
-function hasGoogleDataLayer(): boolean {
-  return Array.isArray((window as unknown as Record<string, unknown>).dataLayer);
-}
-
 function updateGoogleConsent(choice: Exclude<ConsentChoice, "unset">) {
   const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
   gtag?.("consent", "update", {
@@ -70,26 +63,29 @@ function updateGoogleConsent(choice: Exclude<ConsentChoice, "unset">) {
   });
 }
 
-export function useAnalytics() {
-  return useContext(AnalyticsContext);
-}
-
-export function AnalyticsEvent({ name }: { name: "view_project" | "view_thought" }) {
-  const { track } = useAnalytics();
-  useEffect(() => {
-    track({ name });
-  }, [name, track]);
-  return null;
-}
-
 export function AnalyticsProvider({ children }: { children: ReactNode }) {
   const choice = useSyncExternalStore(subscribeToChoice, readChoice, () => "unset");
   const clarityClient = useRef<typeof import("@microsoft/clarity").default | null>(null);
   const clarityInitialized = useRef(false);
   const pendingGaEvents = useRef<AnalyticsEvent[]>([]);
   const pendingClarityEvents = useRef<AnalyticsEventName[]>([]);
+  const googleSender = useRef<GoogleModule["sendGAEvent"] | null>(null);
+  const [googleModule, setGoogleModule] = useState<GoogleModule | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const configured = Boolean(gaId || clarityId);
+
+  useEffect(() => {
+    if (!gaId || choice !== "granted") return;
+    let cancelled = false;
+    import("@next/third-parties/google").then((module) => {
+      if (cancelled || readChoice() !== "granted") return;
+      googleSender.current = module.sendGAEvent;
+      setGoogleModule(module);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [choice]);
 
   useEffect(() => {
     if (!clarityId) return;
@@ -116,31 +112,11 @@ export function AnalyticsProvider({ children }: { children: ReactNode }) {
   }, [choice]);
 
   useEffect(() => {
-    if (choice !== "granted") {
-      pendingGaEvents.current = [];
-      pendingClarityEvents.current = [];
-      return;
+    if (choice !== "granted" || !googleModule || !googleSender.current) return;
+    for (const event of pendingGaEvents.current.splice(0)) {
+      googleSender.current("event", event.name, "parameters" in event ? event.parameters : {});
     }
-    if (!gaId) {
-      pendingGaEvents.current = [];
-      return;
-    }
-
-    let attempts = 0;
-    const interval = window.setInterval(() => {
-      attempts += 1;
-      if (!hasGoogleDataLayer()) {
-        if (attempts >= 100) window.clearInterval(interval);
-        return;
-      }
-      for (const event of pendingGaEvents.current.splice(0)) {
-        sendGAEvent("event", event.name, "parameters" in event ? event.parameters : {});
-      }
-      if (pendingGaEvents.current.length === 0) window.clearInterval(interval);
-    }, 50);
-
-    return () => window.clearInterval(interval);
-  }, [choice]);
+  }, [choice, googleModule]);
 
   const setChoice = useCallback((nextChoice: Exclude<ConsentChoice, "unset">) => {
     if (gaId) updateGoogleConsent(nextChoice);
@@ -151,8 +127,8 @@ export function AnalyticsProvider({ children }: { children: ReactNode }) {
   const track = useCallback((event: AnalyticsEvent) => {
     if (choice !== "granted") return;
     if (gaId) {
-      if (hasGoogleDataLayer()) {
-        sendGAEvent("event", event.name, "parameters" in event ? event.parameters : {});
+      if (googleSender.current) {
+        googleSender.current("event", event.name, "parameters" in event ? event.parameters : {});
       } else {
         pendingGaEvents.current.push(event);
       }
@@ -164,11 +140,12 @@ export function AnalyticsProvider({ children }: { children: ReactNode }) {
   }, [choice]);
 
   const context = useMemo(() => ({ track }), [track]);
+  const GoogleAnalyticsComponent = googleModule?.GoogleAnalytics;
 
   return (
     <AnalyticsContext.Provider value={context}>
       {children}
-      {choice === "granted" && gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+      {choice === "granted" && gaId && GoogleAnalyticsComponent ? <GoogleAnalyticsComponent gaId={gaId} /> : null}
       {configured ? (
         <aside
           aria-label="Analytics privacy choices"

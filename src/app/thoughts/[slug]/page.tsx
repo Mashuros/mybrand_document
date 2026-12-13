@@ -7,7 +7,7 @@ import { getPublishedBySlug, getThoughts } from "@/lib/content/loader";
 import { formatDate, formatLabel } from "@/lib/content/presentation";
 import { renderMdx } from "@/lib/content/render-mdx";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { AnalyticsEvent } from "@/components/analytics/analytics-provider";
+import { AnalyticsEvent } from "@/components/analytics/analytics-context";
 
 type ThoughtPageProps = { params: Promise<{ slug: string }> };
 
