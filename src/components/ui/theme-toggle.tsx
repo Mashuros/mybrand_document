@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
-import { useAnalytics } from "@/components/analytics/analytics-provider";
+import { useAnalytics } from "@/components/analytics/analytics-context";
 
 type Theme = "light" | "dark";
 const storageKey = "duy-anh-theme";

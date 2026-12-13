@@ -1,7 +1,7 @@
 "use client";
 
 import type { AnchorHTMLAttributes, MouseEvent } from "react";
-import { useAnalytics } from "@/components/analytics/analytics-provider";
+import { useAnalytics } from "@/components/analytics/analytics-context";
 import type { AnalyticsEvent } from "@/lib/analytics/events";
 
 type TrackedLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {

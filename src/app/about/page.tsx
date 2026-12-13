@@ -47,7 +47,7 @@ export default function AboutPage() {
             <Card className="min-h-44" key={interest.title}>
               <div className="flex items-start justify-between gap-4">
                 <h2 className="font-editorial text-2xl">{interest.title}</h2>
-                <span className="font-editorial text-sm italic text-accent">0{index + 1}</span>
+                <span className="font-editorial text-sm italic text-accent-emphasis">0{index + 1}</span>
               </div>
               <p className="mt-4 text-sm leading-6 text-muted">{interest.detail}</p>
             </Card>

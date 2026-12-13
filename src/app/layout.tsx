@@ -7,7 +7,7 @@ import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
 import { googleConsentBootstrap } from "@/components/analytics/google-consent-bootstrap";
 import { getSiteStructuredData, serializeStructuredData } from "@/lib/seo/structured-data";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo/site";
-import { validGaMeasurementId, validGoogleSiteVerification } from "@/lib/analytics/config";
+import { validClarityProjectId, validGaMeasurementId, validGoogleSiteVerification } from "@/lib/analytics/config";
 import "./globals.css";
 
 const editorial = DM_Serif_Display({
@@ -23,6 +23,12 @@ const sans = Manrope({
   variable: "--font-manrope",
   display: "swap",
 });
+
+const analyticsEnabled = Boolean(
+  validGaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) ||
+  (validClarityProjectId(process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID) &&
+    process.env.NEXT_PUBLIC_CLARITY_PRIVACY_REVIEWED === "true"),
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -59,11 +65,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {googleConsentBootstrap}
           </Script>
         ) : null}
-        <AnalyticsProvider>
+        {analyticsEnabled ? (
+          <AnalyticsProvider>
+            <Header />
+            <div className="flex-1">{children}</div>
+            <Footer />
+          </AnalyticsProvider>
+        ) : (
+          <>
           <Header />
           <div className="flex-1">{children}</div>
           <Footer />
-        </AnalyticsProvider>
+          </>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeStructuredData(getSiteStructuredData()) }}

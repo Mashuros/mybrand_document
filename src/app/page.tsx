@@ -55,7 +55,7 @@ export default function Home() {
           <div className="absolute bottom-[14%] left-[12%] h-px w-[76%] rotate-[-34deg] bg-accent/60" />
           <div className="absolute bottom-[20%] left-[18%] h-px w-[68%] rotate-[-34deg] bg-accent/35" />
           <div className="absolute bottom-[11%] right-[11%] size-3 rounded-full bg-accent" />
-          <span className="absolute bottom-6 left-6 font-editorial text-sm italic text-muted">Ideas in motion</span>
+          <span className="absolute bottom-6 left-6 font-editorial text-sm italic text-foreground">Ideas in motion</span>
         </div>
       </section>
 
@@ -77,7 +77,7 @@ export default function Home() {
         <div className="grid gap-4 md:grid-cols-3">
           {explorations.map((item) => (
             <Card className="flex min-h-56 flex-col" key={item.number}>
-              <span className="font-editorial text-sm italic text-accent">{item.number}</span>
+              <span className="font-editorial text-sm italic text-accent-emphasis">{item.number}</span>
               <h3 className="mt-5 font-editorial text-2xl">{item.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-6 text-muted">{item.description}</p>
               <div className="mt-5 flex flex-wrap gap-2">
@@ -119,9 +119,9 @@ export default function Home() {
       <section aria-labelledby="contact-title" className="mb-16 overflow-hidden rounded-[2rem] border border-border bg-accent-soft px-6 py-10 sm:mb-20 sm:px-10 sm:py-14">
         <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Keep the conversation open</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground">Keep the conversation open</p>
             <h2 className="mt-3 font-editorial text-3xl leading-tight sm:text-4xl" id="contact-title">Good questions are better shared.</h2>
-            <p className="mt-4 leading-7 text-muted">If you would like to discuss an idea or explore a possible collaboration, the contact page is the place to start.</p>
+            <p className="mt-4 leading-7 text-foreground">If you would like to discuss an idea or explore a possible collaboration, the contact page is the place to start.</p>
           </div>
           <TrackedLink className="inline-flex min-h-12 items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-background" events={[{ name: "contact_link_click" }]} href="/contact">Get in touch <span aria-hidden="true" className="ml-2">→</span></TrackedLink>
         </div>

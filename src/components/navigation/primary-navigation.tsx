@@ -42,7 +42,7 @@ export function PrimaryNavigation() {
           {href === "/contact" ? (
             <TrackedLink
               aria-current={active ? "page" : undefined}
-              className={`block rounded-lg px-2 py-2 text-sm transition-colors hover:text-foreground focus-visible:outline-offset-2 ${active ? "font-semibold text-foreground" : "text-muted"}`}
+            className={`flex min-h-11 items-center rounded-lg px-2 text-sm transition-colors hover:text-foreground focus-visible:outline-offset-2 ${active ? "font-semibold text-foreground" : "text-muted"}`}
               events={[{ name: "contact_link_click" }]}
               href={href}
               onClick={() => mobile && setOpen(false)}
@@ -52,7 +52,7 @@ export function PrimaryNavigation() {
           ) : (
             <Link
               aria-current={active ? "page" : undefined}
-              className={`block rounded-lg px-2 py-2 text-sm transition-colors hover:text-foreground focus-visible:outline-offset-2 ${active ? "font-semibold text-foreground" : "text-muted"}`}
+              className={`flex min-h-11 items-center rounded-lg px-2 text-sm transition-colors hover:text-foreground focus-visible:outline-offset-2 ${active ? "font-semibold text-foreground" : "text-muted"}`}
               href={href}
               onClick={() => mobile && setOpen(false)}
             >
