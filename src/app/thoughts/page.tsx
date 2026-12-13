@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { ThoughtExplorer } from "@/components/thoughts/thought-explorer";
 import { getPublishedBySlug, getThoughts } from "@/lib/content/loader";
+import { createPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Thoughts | Duy Anh",
   description: "Writing, reflections, and learning notes.",
-};
+  pathname: "/thoughts",
+});
 
 export default function ThoughtsPage() {
   const thoughts = getThoughts().map(({ metadata }) => ({

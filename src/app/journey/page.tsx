@@ -6,11 +6,13 @@ import { Tag } from "@/components/ui/tag";
 import { getJourney, getPublishedBySlug } from "@/lib/content/loader";
 import { formatDate, formatLabel } from "@/lib/content/presentation";
 import { renderMdx } from "@/lib/content/render-mdx";
+import { createPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Journey | Duy Anh",
   description: "Milestones, experiences, and learning over time.",
-};
+  pathname: "/journey",
+});
 
 export default async function JourneyPage() {
   const entries = await Promise.all(
@@ -43,7 +45,7 @@ export default async function JourneyPage() {
           {entries.map((entry) => (
             <li className="relative" key={entry.metadata.slug}>
               <span aria-hidden="true" className="absolute -left-[calc(1.5rem+5px)] top-7 size-2.5 rounded-full border-2 border-background bg-accent-emphasis" />
-              <Card>
+              <Card maskContent>
                 <div className="flex flex-wrap items-center gap-3">
                   <time className="text-sm text-muted" dateTime={entry.metadata.date}>{formatDate(entry.metadata.date)}</time>
                   <Tag>{formatLabel(entry.metadata.type)}</Tag>

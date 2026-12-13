@@ -7,6 +7,9 @@ import { Tag } from "@/components/ui/tag";
 import { getProjects, getPublishedBySlug } from "@/lib/content/loader";
 import { formatDate, formatLabel } from "@/lib/content/presentation";
 import { renderMdx } from "@/lib/content/render-mdx";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { AnalyticsEvent } from "@/components/analytics/analytics-provider";
+import { TrackedLink } from "@/components/analytics/tracked-link";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
@@ -20,10 +23,12 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const { slug } = await params;
   const project = getPublishedBySlug("projects", slug);
   if (!project) return { title: "Project not found | Duy Anh" };
-  return {
+  return createPageMetadata({
     title: project.metadata.title + " | Projects | Duy Anh",
     description: project.metadata.description,
-  };
+    pathname: "/projects/" + encodeURIComponent(project.metadata.slug),
+    openGraphType: "article",
+  });
 }
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
@@ -36,6 +41,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <main className="mx-auto max-w-site px-page py-14 sm:py-20">
+      <AnalyticsEvent name="view_project" />
       <nav aria-label="Breadcrumb" className="mb-10 text-sm text-muted">
         <Link className="rounded-sm underline decoration-accent underline-offset-4 hover:text-foreground" href="/projects">Projects</Link>
         <span aria-hidden="true" className="mx-2">/</span>
@@ -84,8 +90,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
       {(metadata.repositoryUrl || metadata.demoUrl) ? (
         <nav aria-label="Project links" className="mt-10 flex flex-wrap gap-3 border-t border-border pt-6">
-          {metadata.repositoryUrl ? <a className="inline-flex min-h-11 items-center rounded-lg underline decoration-accent underline-offset-4" href={metadata.repositoryUrl} rel="noreferrer" target="_blank">Repository <span className="ml-2" aria-hidden="true">↗</span></a> : null}
-          {metadata.demoUrl ? <a className="inline-flex min-h-11 items-center rounded-lg underline decoration-accent underline-offset-4" href={metadata.demoUrl} rel="noreferrer" target="_blank">Live demo <span className="ml-2" aria-hidden="true">↗</span></a> : null}
+          {metadata.repositoryUrl ? <TrackedLink className="inline-flex min-h-11 items-center rounded-lg underline decoration-accent underline-offset-4" events={[{ name: "outbound_link_click" }]} href={metadata.repositoryUrl} rel="noreferrer" target="_blank">Repository <span className="ml-2" aria-hidden="true">↗</span></TrackedLink> : null}
+          {metadata.demoUrl ? <TrackedLink className="inline-flex min-h-11 items-center rounded-lg underline decoration-accent underline-offset-4" events={[{ name: "outbound_link_click" }]} href={metadata.demoUrl} rel="noreferrer" target="_blank">Live demo <span className="ml-2" aria-hidden="true">↗</span></TrackedLink> : null}
         </nav>
       ) : null}
     </main>

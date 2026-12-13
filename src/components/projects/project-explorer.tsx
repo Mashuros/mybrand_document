@@ -7,6 +7,7 @@ import { StatusLabel } from "@/components/ui/status-label";
 import { Tag } from "@/components/ui/tag";
 import type { Project } from "@/schemas/content/project";
 import { filterByAnyCategory, formatDate, formatLabel } from "@/lib/content/presentation";
+import { useAnalytics } from "@/components/analytics/analytics-provider";
 
 type ProjectCardData = Pick<
   Project,
@@ -22,6 +23,7 @@ const categories: Project["primaryCategory"][] = [
 ];
 
 export function ProjectExplorer({ projects }: { projects: ProjectCardData[] }) {
+  const { track } = useAnalytics();
   const [selectedCategories, setSelectedCategories] = useState<Project["primaryCategory"][]>([]);
   const filteredProjects = useMemo(
     () => filterByAnyCategory(projects, selectedCategories),
@@ -32,6 +34,7 @@ export function ProjectExplorer({ projects }: { projects: ProjectCardData[] }) {
     setSelectedCategories((selected) =>
       selected.includes(category) ? selected.filter((item) => item !== category) : [...selected, category],
     );
+    track({ name: "project_category_filter", parameters: { category } });
   }
 
   if (projects.length === 0) {

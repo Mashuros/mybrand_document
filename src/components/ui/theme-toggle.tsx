@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
+import { useAnalytics } from "@/components/analytics/analytics-provider";
 
 type Theme = "light" | "dark";
 const storageKey = "duy-anh-theme";
@@ -33,6 +34,7 @@ function subscribeToTheme(callback: () => void) {
 }
 
 export function ThemeToggle() {
+  const { track } = useAnalytics();
   const theme = useSyncExternalStore<Theme>(subscribeToTheme, getTheme, () => "light");
 
   useEffect(() => {
@@ -43,6 +45,7 @@ export function ThemeToggle() {
     const nextTheme = theme === "light" ? "dark" : "light";
     fallbackTheme = nextTheme;
     applyTheme(nextTheme);
+    track({ name: "theme_change", parameters: { theme: nextTheme } });
     try {
       localStorage.setItem(storageKey, nextTheme);
     } catch {
