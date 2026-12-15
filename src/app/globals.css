@@ -78,9 +78,34 @@ nav a[aria-current="page"] {
   color: var(--accent-emphasis);
 }
 
-.editorial-card a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
+.skip-link {
+  position: fixed;
+  z-index: 50;
+  top: 5.5rem;
+  left: var(--spacing-page);
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  padding: 0.65rem 1rem;
+  color: var(--on-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transform: translateY(calc(-100% - 1.5rem));
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+main#main-content {
+  scroll-margin-top: 1rem;
+}
+
+.main-content-target:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 3px 0 var(--focus);
 }
 
 .bg-accent.text-on-accent {
@@ -107,11 +132,10 @@ nav a[aria-current="page"] {
 
 .portrait-art-frame {
   isolation: isolate;
-  transition: transform 220ms ease;
 }
 
-.portrait-art-frame:hover {
-  transform: translateY(-3px);
+.editorial-card-link {
+  transition: none;
 }
 
 .portrait-art-frame::before,
@@ -196,6 +220,40 @@ a {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait-art-frame {
+    transition: transform 220ms ease;
+  }
+
+  .portrait-art-frame:hover {
+    transform: translateY(-3px);
+  }
+
+  .editorial-card-link {
+    transition: transform 150ms ease, border-color 150ms ease;
+  }
+
+  .editorial-card-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .editorial-card a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  .primary-action {
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+
+  .primary-action:hover {
+    filter: brightness(0.96);
+    transform: translateY(-2px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -206,6 +264,16 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .portrait-art-frame,
+  .portrait-art-frame:hover,
+  .editorial-card-link,
+  .editorial-card-link:hover,
+  .primary-action:hover {
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 

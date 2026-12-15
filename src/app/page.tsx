@@ -28,7 +28,7 @@ const explorations = [
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-site px-page">
+    <main id="main-content" tabIndex={-1} className="main-content-target mx-auto max-w-site px-page">
       <section aria-labelledby="home-title" className="grid min-h-[min(740px,calc(100svh-5rem))] items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8 lg:py-24">
         <div className="relative z-10 max-w-reading">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Personal website</p>
@@ -42,7 +42,7 @@ export default function Home() {
             <p>This is my personal space to document what I learn, what I build, what I believe, and how I grow along the way.</p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-95" href="/about">
+            <Link className="primary-action inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent" href="/about">
               More about me
             </Link>
             <Link className="inline-flex min-h-12 items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent-soft" href="/projects">

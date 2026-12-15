@@ -51,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${editorial.variable} ${sans.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
