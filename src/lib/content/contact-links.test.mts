@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { getValidContactLinks } from "./contact-links.ts";
+import { approvedContactLinks, getValidContactLinks } from "./contact-links.ts";
 
 describe("approved contact link filtering", () => {
+  it("publishes the owner-approved email address", () => {
+    assert.equal(approvedContactLinks.email, "tranngocduyanh206@gmail.com");
+  });
+
   it("keeps only valid email and HTTPS profile links", () => {
     const contact = getValidContactLinks({
       email: "duy@example.test",

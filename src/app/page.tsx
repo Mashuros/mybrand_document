@@ -43,15 +43,21 @@ export default function Home() {
           </nav>
         </div>
         <figure className="home-portrait">
-          <Image
-            alt="Portrait of Duy Anh wearing glasses and a white shirt"
-            className="home-portrait-image"
-            height={1250}
-            priority
-            sizes="(max-width: 767px) 90vw, (max-width: 1023px) 44vw, 25rem"
-            src="/images/duy-anh-portrait-vertical.webp"
-            width={1000}
-          />
+          <span aria-hidden="true" className="home-portrait-backdrop" />
+          <svg aria-hidden="true" className="home-portrait-orbit" fill="none" viewBox="0 0 400 380">
+            <path d="M17 231C-2 204 7 163 39 142c38-25 57-38 58-76C98 28 133 9 177 17m205 73c28 14 36 41 24 66-15 30-31 43-25 75 5 28 2 51-17 68" />
+            <path d="m346 24 3.5 8.5L358 36l-8.5 3.5L346 48l-3.5-8.5L334 36l8.5-3.5L346 24Z" className="home-portrait-star" />
+          </svg>
+          <div className="home-portrait-window">
+            <Image
+              alt="Portrait of Duy Anh wearing glasses and a white shirt"
+              className="home-portrait-image"
+              fill
+              priority
+              sizes="(max-width: 767px) 75vw, (max-width: 1023px) 36vw, 20rem"
+              src="/images/duy-anh-portrait-field-notes.webp"
+            />
+          </div>
         </figure>
       </section>
 

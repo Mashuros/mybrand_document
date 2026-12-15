@@ -390,18 +390,56 @@ a {
 }
 
 .home-portrait {
+  position: relative;
+  isolation: isolate;
   width: min(100%, 24rem);
+  aspect-ratio: 1.04;
   justify-self: center;
   margin: 0;
 }
 
+.home-portrait-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 8% 8% 8% 10%;
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(ellipse at 78% 12%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 48%),
+    linear-gradient(140deg, var(--accent-soft), color-mix(in srgb, var(--accent) 20%, var(--background)));
+}
+
+.home-portrait-orbit {
+  position: absolute;
+  z-index: -2;
+  inset: -4% -5%;
+  width: 110%;
+  height: 108%;
+  overflow: visible;
+  stroke: color-mix(in srgb, var(--accent) 56%, transparent);
+  stroke-width: 1.15;
+  pointer-events: none;
+}
+
+.home-portrait-orbit .home-portrait-star {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.home-portrait-window {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1.3rem;
+  background: var(--accent-soft);
+  transform: translateY(-50%);
+}
+
 .home-portrait-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: center;
 }
 
 .home-exploration-list {
