@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { EmptyCollection } from "@/components/content/empty-collection";
 import { SectionHeading } from "@/components/content/section-heading";
 import { Card } from "@/components/ui/card";
@@ -47,14 +48,15 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-[27rem] overflow-hidden rounded-[2rem] border border-border bg-accent-soft lg:ml-auto">
-          <div className="absolute -right-[12%] -top-[8%] size-[74%] rounded-full border border-accent/40" />
-          <div className="absolute -right-[1%] top-[3%] size-[56%] rounded-full border border-accent/50" />
-          <div className="absolute left-[12%] top-[15%] size-[62%] rounded-full bg-[radial-gradient(circle_at_35%_32%,var(--surface),transparent_66%)] opacity-90" />
-          <div className="absolute bottom-[14%] left-[12%] h-px w-[76%] rotate-[-34deg] bg-accent/60" />
-          <div className="absolute bottom-[20%] left-[18%] h-px w-[68%] rotate-[-34deg] bg-accent/35" />
-          <div className="absolute bottom-[11%] right-[11%] size-3 rounded-full bg-accent" />
-          <span className="absolute bottom-6 left-6 font-editorial text-sm italic text-foreground">Ideas in motion</span>
+        <div className="relative mx-auto aspect-square w-full max-w-[27rem] overflow-hidden rounded-[2rem] border border-border bg-accent-soft lg:ml-auto">
+          <Image
+            alt="Portrait of Duy Anh wearing glasses and a white shirt"
+            className="object-cover object-[center_30%]"
+            fill
+            priority
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"
+            src="/images/duy-anh-portrait-square.webp"
+          />
         </div>
       </section>
 
