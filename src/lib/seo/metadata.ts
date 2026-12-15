@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl, SITE_NAME } from "./site.ts";
+import { absoluteUrl, SITE_NAME, SOCIAL_IMAGE_ALT, SOCIAL_IMAGE_PATH } from "./site.ts";
 
 export function validGoogleSiteVerification(value: string | undefined): string | undefined {
   const token = value?.trim() ?? "";
@@ -31,11 +31,13 @@ export function createPageMetadata({
       siteName: SITE_NAME,
       locale: "en_US",
       type: openGraphType,
+      images: [{ url: absoluteUrl(SOCIAL_IMAGE_PATH), width: 1200, height: 630, alt: SOCIAL_IMAGE_ALT }],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
+      images: [{ url: absoluteUrl(SOCIAL_IMAGE_PATH), width: 1200, height: 630, alt: SOCIAL_IMAGE_ALT }],
     },
   };
 }
