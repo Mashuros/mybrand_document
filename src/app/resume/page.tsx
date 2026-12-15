@@ -21,7 +21,7 @@ export default function ResumePage() {
   );
 
   return (
-    <main className="mx-auto min-h-[60vh] max-w-site px-page py-16 sm:py-24">
+    <main id="main-content" tabIndex={-1} className="main-content-target mx-auto min-h-[60vh] max-w-site px-page py-16 sm:py-24">
       <header className="max-w-reading">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Tran Ngoc Duy Anh · Professional profile</p>
         <h1 className="mt-4 font-editorial text-5xl leading-tight sm:text-6xl">Resume</h1>
@@ -53,7 +53,7 @@ export default function ResumePage() {
 
         {!hasProfile ? <p className="text-sm text-muted">Resume information will be added as approved details are ready to share.</p> : null}
         {resumePdf.available ? (
-          <Link className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-95" download href={resumePdf.href}>
+          <Link className="primary-action inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent" download href={resumePdf.href}>
             Download CV <span aria-hidden="true" className="ml-2">↓</span>
           </Link>
         ) : null}

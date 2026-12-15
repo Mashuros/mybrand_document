@@ -18,7 +18,7 @@ export default function ThoughtsPage() {
     }),
   }));
   return (
-    <main className="mx-auto min-h-[60vh] max-w-site px-page py-16 sm:py-24">
+    <main id="main-content" tabIndex={-1} className="main-content-target mx-auto min-h-[60vh] max-w-site px-page py-16 sm:py-24">
       <header className="max-w-reading">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Notes & perspectives</p>
         <h1 className="mt-4 font-editorial text-5xl leading-tight sm:text-6xl">Thoughts</h1>

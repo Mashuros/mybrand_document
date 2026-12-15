@@ -40,7 +40,7 @@ export default async function ThoughtDetailPage({ params }: ThoughtPageProps) {
     .filter((project): project is NonNullable<typeof project> => Boolean(project));
 
   return (
-    <main className="mx-auto max-w-site px-page py-14 sm:py-20">
+    <main id="main-content" tabIndex={-1} className="main-content-target mx-auto max-w-site px-page py-14 sm:py-20">
 <nav aria-label="Breadcrumb" className="mb-10 text-sm text-muted">
         <Link className="rounded-sm underline text-accent-emphasis decoration-accent underline-offset-4 hover:text-foreground" href="/thoughts">Thoughts</Link>
         <span aria-hidden="true" className="mx-2">/</span>

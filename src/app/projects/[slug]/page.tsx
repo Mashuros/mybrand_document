@@ -38,7 +38,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const body = project.body.trim() ? await renderMdx(project.body) : null;
 
   return (
-    <main className="mx-auto max-w-site px-page py-14 sm:py-20">
+    <main id="main-content" tabIndex={-1} className="main-content-target mx-auto max-w-site px-page py-14 sm:py-20">
 <nav aria-label="Breadcrumb" className="mb-10 text-sm text-muted">
         <Link className="rounded-sm underline text-accent-emphasis decoration-accent underline-offset-4 hover:text-foreground" href="/projects">Projects</Link>
         <span aria-hidden="true" className="mx-2">/</span>

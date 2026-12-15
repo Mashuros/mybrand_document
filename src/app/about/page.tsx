@@ -19,7 +19,7 @@ const interests = [
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-site px-page py-16 sm:py-24">
+    <main id="main-content" tabIndex={-1} className="main-content-target mx-auto max-w-site px-page py-16 sm:py-24">
       <header className="max-w-reading">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">About Me</p>
         <h1 className="mt-5 font-editorial text-5xl leading-[1.06] tracking-tight sm:text-6xl">
