@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { DM_Serif_Display, Manrope } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { HistoryViewTransition } from "@/components/navigation/history-view-transition";
 import { validGoogleSiteVerification } from "@/lib/seo/metadata";
 import { getSiteStructuredData, serializeStructuredData } from "@/lib/seo/structured-data";
 import {
@@ -61,8 +63,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${editorial.variable} ${sans.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <a className="skip-link" href="#main-content">Skip to content</a>
+        <HistoryViewTransition />
         <Header />
-        <div className="flex-1">{children}</div>
+        <div className="flex-1">
+          <ViewTransition default="route-content" name="route-content">
+            {children}
+          </ViewTransition>
+        </div>
         <Footer />
         <script
           type="application/ld+json"
