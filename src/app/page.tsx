@@ -43,21 +43,23 @@ export default function Home() {
           </nav>
         </div>
         <figure className="home-portrait">
+          <span aria-hidden="true" className="home-portrait-atmosphere" />
           <span aria-hidden="true" className="home-portrait-backdrop" />
-          <svg aria-hidden="true" className="home-portrait-orbit" fill="none" viewBox="0 0 400 380">
-            <path d="M17 231C-2 204 7 163 39 142c38-25 57-38 58-76C98 28 133 9 177 17m205 73c28 14 36 41 24 66-15 30-31 43-25 75 5 28 2 51-17 68" />
+          <svg aria-hidden="true" className="home-portrait-orbit" fill="none" viewBox="0 0 298 280">
+            <path d="M9 201C0 181 7 158 22 145c8-7 16-11 25-15" />
+            <path d="M255 32c23 3 38 18 38 35 0 21-14 36-19 54-5 18 7 30 10 48 3 17-4 29-12 35" />
           </svg>
           <svg aria-hidden="true" className="home-portrait-star" viewBox="0 0 16 16">
             <path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8l6.2-1.8L8 0Z" />
           </svg>
-          <div className="home-portrait-window">
+          <div className="home-portrait-subject-window">
             <Image
               alt="Portrait of Duy Anh wearing glasses and a white shirt"
-              className="home-portrait-image"
+              className="home-portrait-subject"
               fill
               priority
-              sizes="(max-width: 767px) 75vw, (max-width: 1023px) 36vw, 20rem"
-              src="/images/duy-anh-portrait-field-notes.webp"
+              sizes="(max-width: 767px) 72vw, (max-width: 1023px) 58vw, 20rem"
+              src="/images/duy-anh-portrait-cutout.webp"
             />
           </div>
         </figure>

@@ -393,27 +393,39 @@ a {
   position: relative;
   isolation: isolate;
   width: min(100%, 24rem);
-  aspect-ratio: 1;
+  aspect-ratio: 1.064;
   justify-self: center;
   margin: 0;
 }
 
+.home-portrait-atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: -4% -4% -12%;
+  background:
+    radial-gradient(ellipse 90% 80% at 84% 66%, color-mix(in srgb, var(--accent-soft) 76%, transparent), transparent 100%),
+    radial-gradient(ellipse 48% 44% at 98% 58%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 100%);
+  mask-image: radial-gradient(ellipse 65% 70% at 72% 62%, #000 0%, transparent 100%);
+  pointer-events: none;
+}
+
 .home-portrait-backdrop {
   position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: 1.35rem;
-  background:
-    radial-gradient(ellipse at 78% 12%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 48%),
-    linear-gradient(140deg, var(--accent-soft), color-mix(in srgb, var(--accent) 20%, var(--background)));
+  z-index: 2;
+  top: 10%;
+  left: 16%;
+  width: 70%;
+  height: 80%;
+  border-radius: 1.2rem;
+  background: color-mix(in srgb, var(--accent-soft) 76%, var(--muted));
 }
 
 .home-portrait-orbit {
   position: absolute;
-  z-index: -2;
-  inset: -4% -5%;
-  width: 110%;
-  height: 108%;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
   stroke: color-mix(in srgb, var(--accent) 56%, transparent);
   stroke-width: 1.15;
@@ -422,27 +434,30 @@ a {
 
 .home-portrait-star {
   position: absolute;
-  z-index: 1;
-  top: 1%;
-  right: 2%;
-  width: 0.85rem;
-  height: 0.85rem;
+  z-index: 4;
+  top: 2%;
+  right: 6%;
+  width: 1rem;
+  height: 1rem;
   fill: var(--accent);
   stroke: none;
   pointer-events: none;
 }
 
-.home-portrait-window {
+.home-portrait-subject-window {
   position: absolute;
-  inset: 1.5%;
+  z-index: 3;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 90%;
   overflow: hidden;
-  border-radius: 1.3rem;
-  background: var(--accent-soft);
 }
 
-.home-portrait-image {
+.home-portrait-subject {
+  object-fit: contain;
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 
 .home-exploration-list {
