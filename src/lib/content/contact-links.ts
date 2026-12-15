@@ -7,8 +7,10 @@ export const approvedContactLinks: {
   email: string | null;
   profiles: ContactProfile[];
 } = {
-  email: null,
-  profiles: [],
+  email: "tranngocduyanh206@gmail.com",
+  profiles: [
+    { label: "GitHub", href: "https://github.com/Mashuros/mybrand_document" },
+  ],
 };
 
 export function getValidContactLinks(links: typeof approvedContactLinks) {

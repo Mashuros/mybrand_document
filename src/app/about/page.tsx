@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeading } from "@/components/content/section-heading";
 import { Card } from "@/components/ui/card";
-import { Tag } from "@/components/ui/tag";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "About | Duy Anh",
-  description: "An introduction to Duy Anh’s interests, direction, and guiding values.",
+  title: "About Me | Duy Anh",
+  description: "A Business Statistics student at UEH exploring the intersection of data, business, and technology.",
   pathname: "/about",
 });
 
@@ -22,21 +21,23 @@ export default function AboutPage() {
   return (
     <main className="mx-auto max-w-site px-page py-16 sm:py-24">
       <header className="max-w-reading">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">About</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">About Me</p>
         <h1 className="mt-5 font-editorial text-5xl leading-[1.06] tracking-tight sm:text-6xl">
           Curious mind.<br /><span className="italic text-accent-emphasis">Analytical thinking.</span>
         </h1>
         <p className="mt-7 text-lg leading-8 text-muted">
-          I am interested in how data, business, technology, and creative thinking can inform one another — and in the questions that appear when the world changes.
+          I am a Business Statistics student at the University of Economics Ho Chi Minh City (UEH), interested in exploring the intersection of data, business, and technology.
         </p>
       </header>
 
       <div className="mt-16 grid gap-12 border-t border-border pt-12 md:grid-cols-[0.65fr_1.35fr] md:gap-16 sm:mt-20 sm:pt-16">
-        <p className="font-editorial text-2xl leading-snug sm:text-3xl">A direction that stays open to learning.</p>
+        <p className="font-editorial text-2xl leading-snug sm:text-3xl">Understanding beyond the surface.</p>
         <div className="max-w-reading space-y-5 leading-8 text-muted">
-          <p>This site is a record of ideas, experiments, and learning as they take shape. It is not meant to reduce a person to one title or a finished list of credentials.</p>
-          <p>A continuing area of interest is how change affects data analysis and the wider technology and business environment. I am drawn to understanding the foundations of a problem, what is changing, why it is changing, and what needs or possibilities might follow.</p>
-          <p>That exploration is ongoing. The aim is to ask better questions and test ideas thoughtfully, not to claim that every answer is already known.</p>
+          <p>I enjoy understanding how things work, breaking down complex problems, and looking beyond surface-level answers. To me, analytical thinking is not simply about working with numbers. It is about asking better questions, identifying meaningful patterns, and connecting evidence with real-world decisions.</p>
+          <p>My interests extend beyond data analytics. I am also curious about artificial intelligence, business operations, entrepreneurship, and the ways technology can create new opportunities.</p>
+          <p>I believe that learning should go beyond acquiring knowledge. It should involve experimentation, reflection, making mistakes, and turning what I learn into something tangible.</p>
+          <p>This website is where I document that process — my projects, ideas, experiences, and evolving perspectives.</p>
+          <p className="font-semibold text-foreground">Curious mind. Analytical thinking.</p>
         </div>
       </div>
 
@@ -52,19 +53,6 @@ export default function AboutPage() {
               <p className="mt-4 text-sm leading-6 text-muted">{interest.detail}</p>
             </Card>
           ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="values-title" className="mt-16 grid gap-8 border-t border-border pt-12 md:grid-cols-[0.65fr_1.35fr] md:gap-16 sm:mt-20 sm:pt-16">
-        <SectionHeading eyebrow="A working philosophy" id="values-title" title="What guides me" />
-        <div className="max-w-reading">
-          <blockquote className="border-l-2 border-accent pl-5 font-editorial text-2xl leading-snug sm:text-3xl">
-            “Stay committed to what you believe in, and pursue what you truly want to do.”
-          </blockquote>
-          <p className="mt-6 leading-7 text-muted">For me, conviction can sit alongside curiosity: stay committed to values and goals, while remaining willing to change methods or revise a view when new evidence gives reason to.</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {["Think independently", "Understand deeply", "Stay curious", "Reflect", "Adapt"].map((value) => <Tag key={value}>{value}</Tag>)}
-          </div>
         </div>
       </section>
 

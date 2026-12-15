@@ -36,9 +36,11 @@ export default function Home() {
             Curious mind.<br />
             <span className="italic text-accent-emphasis">Analytical thinking.</span>
           </h1>
-          <p className="mt-7 max-w-xl text-base leading-8 text-muted sm:text-lg">
-            Exploring the connections between data, business, technology, and creative thinking — and the ideas that emerge where they meet.
-          </p>
+          <div className="mt-7 max-w-xl space-y-3 text-base leading-8 text-muted sm:text-lg">
+            <p>Exploring the connections between Data, Business, and Technology.</p>
+            <p>I am interested in understanding how things work, questioning assumptions, and turning ideas into meaningful work.</p>
+            <p>This is my personal space to document what I learn, what I build, what I believe, and how I grow along the way.</p>
+          </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-95" href="/about">
               More about me

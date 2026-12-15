@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Resume | Duy Anh",
-  description: "Resume and professional summary.",
+  description: "Education, experience, and skills of Tran Ngoc Duy Anh, a UEH Business Statistics student interested in Data Analytics.",
   pathname: "/resume",
 });
 
@@ -23,9 +23,9 @@ export default function ResumePage() {
   return (
     <main className="mx-auto min-h-[60vh] max-w-site px-page py-16 sm:py-24">
       <header className="max-w-reading">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Professional profile</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Tran Ngoc Duy Anh · Professional profile</p>
         <h1 className="mt-4 font-editorial text-5xl leading-tight sm:text-6xl">Resume</h1>
-        <p className="mt-5 text-lg leading-8 text-muted">A concise overview of education, experience, skills, and selected achievements when approved details are ready to share.</p>
+        <p className="mt-5 text-lg leading-8 text-muted">A concise overview of my education, experience, skills, and selected project work.</p>
       </header>
       <div className="mt-12 max-w-4xl space-y-5 border-t border-border pt-8">
         <Card>
