@@ -9,7 +9,7 @@ type CardProps = {
 };
 
 const styles =
-  "rounded-2xl border border-border bg-surface p-6 transition-[border-color,background-color,transform] duration-150";
+  "editorial-card rounded-2xl border border-border bg-surface p-6 transition-[border-color,background-color,transform] duration-150";
 
 export function Card({ children, className = "", href, label }: CardProps) {
   if (href) {

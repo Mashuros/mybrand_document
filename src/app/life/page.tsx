@@ -31,14 +31,14 @@ export default async function LifePage() {
         <p className="mt-5 text-lg leading-8 text-muted">A personal space for selected interests and experiences beyond professional work.</p>
       </header>
       {entries.length === 0 ? (
-        <section aria-label="Life and interests" className="mt-12 border-t border-border pt-8">
+        <section aria-label="Life and interests" className="editorial-wash mt-12 px-6 py-8 sm:px-10 sm:py-10">
           <EmptyCollection
             collection="life stories"
             description="This collection will grow when there are personal moments or interests worth sharing. No personal photos or stories have been published here yet."
           />
         </section>
       ) : (
-        <section aria-label="Life and interests" className="mt-12 space-y-10 border-t border-border pt-8">
+        <section aria-label="Life and interests" className="editorial-wash mt-12 space-y-10 px-6 py-8 sm:px-10 sm:py-10">
           {entries.map((entry) => {
             const hasImages = Boolean(entry.metadata.images?.length);
             return (

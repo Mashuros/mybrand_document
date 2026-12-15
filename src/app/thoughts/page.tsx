@@ -24,7 +24,7 @@ export default function ThoughtsPage() {
         <h1 className="mt-4 font-editorial text-5xl leading-tight sm:text-6xl">Thoughts</h1>
         <p className="mt-5 text-lg leading-8 text-muted">A space for reflections, articles, and notes gathered through learning.</p>
       </header>
-      <section aria-label="Thoughts collection" className="mt-12 border-t border-border pt-8 sm:mt-16">
+      <section aria-label="Thoughts collection" className="editorial-wash mt-12 px-6 py-8 sm:mt-16 sm:px-10 sm:py-10">
         <ThoughtExplorer thoughts={thoughts} />
       </section>
     </main>

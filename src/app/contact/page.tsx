@@ -27,11 +27,11 @@ export default function ContactPage() {
             <h2 className="font-editorial text-2xl">Get in touch</h2>
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
               {contact.email ? (
-                <li><Link className="inline-flex min-h-11 items-center rounded-sm underline decoration-accent underline-offset-4" href={"mailto:" + contact.email}>Email</Link></li>
+                <li><Link className="inline-flex min-h-11 items-center rounded-sm underline text-accent-emphasis decoration-accent underline-offset-4" href={"mailto:" + contact.email}>Email</Link></li>
               ) : null}
               {contact.profiles.map((profile) => (
                 <li key={profile.href}>
-                  <Link className="inline-flex min-h-11 items-center rounded-sm underline decoration-accent underline-offset-4" href={profile.href} rel="noreferrer" target="_blank">
+                  <Link className="inline-flex min-h-11 items-center rounded-sm underline text-accent-emphasis decoration-accent underline-offset-4" href={profile.href} rel="noreferrer" target="_blank">
                     {profile.label} <span aria-hidden="true" className="ml-2">↗</span>
                   </Link>
                 </li>

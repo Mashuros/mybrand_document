@@ -34,7 +34,7 @@ export default async function JourneyPage() {
         <p className="mt-5 text-lg leading-8 text-muted">A considered record of experiences, changes in direction, and lessons over time.</p>
       </header>
       {entries.length === 0 ? (
-        <section aria-label="Journey entries" className="mt-12 border-t border-border pt-8">
+      <section aria-label="Journey entries" className="editorial-wash mt-12 px-6 py-8 sm:px-10 sm:py-10">
           <EmptyCollection
             collection="journey entries"
             description="Milestones and experiences will be shared with context about what happened, why it mattered, and what changed or was learned."
@@ -58,7 +58,7 @@ export default async function JourneyPage() {
                   <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-border pt-3 text-sm">
                     {entry.projects.map((project) => (
                       <li key={project.metadata.slug}>
-                        <Link className="inline-flex min-h-11 items-center rounded-sm font-medium underline decoration-accent underline-offset-4" href={"/projects/" + project.metadata.slug}>
+                        <Link className="inline-flex min-h-11 items-center rounded-sm font-medium underline text-accent-emphasis decoration-accent underline-offset-4" href={"/projects/" + project.metadata.slug}>
                           {project.metadata.title} <span aria-hidden="true" className="ml-2">→</span>
                         </Link>
                       </li>

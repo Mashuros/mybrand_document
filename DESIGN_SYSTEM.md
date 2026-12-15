@@ -26,46 +26,45 @@ The design should not resemble a conventional corporate portfolio, a generic dev
 
 ## 2. Color System
 
-### 2.1 Primary Palette: Neutral & Sage
+### 2.1 Primary Palette: Warm Editorial & Cobalt
 
-The primary palette uses warm off-white, charcoal, and muted sage green.
-
-Suggested initial color tokens:
+The visual identity combines warm ivory, midnight navy, and cobalt blue, with ice blue for selected section surfaces and muted copper for restrained decorative details.
 
 | Token | Color | Hex |
 |---|---|---|
-| Background | Warm Off-white | `#F7F6F2` |
-| Surface | Soft White | `#FFFFFF` |
-| Primary Text | Charcoal | `#252723` |
-| Secondary Text | Muted Gray | `#777A73` |
-| Accent | Muted Sage | `#879681` |
-| Accent Light | Pale Sage | `#E8EDE5` |
-| Border | Soft Gray | `#E5E5DE` |
-
-These are initial design references and may be refined after reviewing the implemented interface and contrast.
+| Background | Warm Ivory | `#F7F5F0` |
+| Surface | Paper White | `#FFFEFB` |
+| Primary Text | Midnight Navy | `#111B2E` |
+| Secondary Text | Slate Gray | `#536174` |
+| Accent | Cobalt Blue | `#2458C5` |
+| Accent Light | Ice Blue | `#DCE8FA` |
+| Decorative Accent | Muted Copper | `#D59A72` |
+| Border | Blue-tinted Gray | `#D5DEEB` |
 
 ### 2.2 Dark Mode
 
 Dark mode should preserve the same visual identity while adjusting contrast and surface colors.
 
-Suggested initial tokens:
+Dark theme tokens:
 
 | Token | Color | Hex |
 |---|---|---|
-| Background | Deep Charcoal | `#1D201D` |
-| Surface | Dark Gray | `#272B27` |
-| Primary Text | Warm White | `#F1F0E9` |
-| Secondary Text | Soft Gray | `#A6AAA1` |
-| Accent | Soft Sage | `#A5B39D` |
-| Accent Light | Dark Sage | `#343D34` |
-| Border | Dark Border | `#3A4039` |
+| Background | Midnight Ink | `#101827` |
+| Surface | Deep Navy | `#18243A` |
+| Primary Text | Cool White | `#F1F5FC` |
+| Secondary Text | Blue Gray | `#B5C1D2` |
+| Accent | Light Cobalt | `#91B1FF` |
+| Accent Light | Deep Ice Blue | `#243653` |
+| Decorative Accent | Soft Copper | `#DDA780` |
+| Border | Muted Navy | `#354660` |
 
 ### 2.3 Color Usage
 
-- Use off-white as the default page background.
-- Use charcoal for primary text and important headings.
-- Use sage sparingly for emphasis, links, active states, and selected interface elements.
-- Avoid excessive accent-colored backgrounds.
+- Use Warm Ivory as the default page background and Midnight Navy for headings and strong text.
+- Use Cobalt Blue selectively for emphasized words, links, active navigation, and primary actions.
+- Use Ice Blue to create a gentle rhythm between selected sections and surfaces.
+- Reserve Muted Copper for small decorative details; do not use it for essential text or controls.
+- Use subtle gradients and geometric shapes sparingly; avoid excessive shadows, motion, and accent-colored backgrounds.
 - Maintain sufficient contrast in both themes.
 - Do not communicate meaning through color alone.
 - Implement colors as semantic design tokens rather than scattered hardcoded values.

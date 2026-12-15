@@ -41,7 +41,7 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <section aria-labelledby="interest-title" className="mt-16 border-t border-border pt-12 sm:mt-20 sm:pt-16">
+      <section aria-labelledby="interest-title" className="editorial-wash mt-16 px-6 py-12 sm:mt-20 sm:px-10 sm:py-16">
         <SectionHeading eyebrow="What I return to" id="interest-title" title="Areas of interest" />
         <div className="grid gap-4 sm:grid-cols-2">
           {interests.map((interest, index) => (
@@ -65,7 +65,7 @@ export default function AboutPage() {
           </Card>
           <div className="flex flex-col items-start justify-center gap-4 py-2">
             <p className="leading-7 text-muted">This focus is an evolving interest, not a claim of expertise or a finished conclusion. The projects and writing sections will grow as real work is ready to share.</p>
-            <Link className="inline-flex min-h-11 items-center rounded-lg text-sm font-semibold underline decoration-accent underline-offset-4 hover:text-muted" href="/projects">Explore projects <span aria-hidden="true" className="ml-2">→</span></Link>
+            <Link className="inline-flex min-h-11 items-center rounded-lg text-sm font-semibold underline text-accent-emphasis decoration-accent underline-offset-4 hover:text-muted" href="/projects">Explore projects <span aria-hidden="true" className="ml-2">→</span></Link>
           </div>
         </div>
       </section>

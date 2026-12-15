@@ -42,7 +42,7 @@ export default async function ThoughtDetailPage({ params }: ThoughtPageProps) {
   return (
     <main className="mx-auto max-w-site px-page py-14 sm:py-20">
 <nav aria-label="Breadcrumb" className="mb-10 text-sm text-muted">
-        <Link className="rounded-sm underline decoration-accent underline-offset-4 hover:text-foreground" href="/thoughts">Thoughts</Link>
+        <Link className="rounded-sm underline text-accent-emphasis decoration-accent underline-offset-4 hover:text-foreground" href="/thoughts">Thoughts</Link>
         <span aria-hidden="true" className="mx-2">/</span>
         <span aria-current="page">{metadata.title}</span>
       </nav>
@@ -74,7 +74,7 @@ export default async function ThoughtDetailPage({ params }: ThoughtPageProps) {
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             {relatedProjects.map(({ metadata: project }) => (
               <li key={project.slug}>
-                <Link className="inline-flex min-h-11 items-center rounded-lg font-medium underline decoration-accent underline-offset-4 hover:text-muted" href={"/projects/" + project.slug}>
+                <Link className="inline-flex min-h-11 items-center rounded-lg font-medium underline text-accent-emphasis decoration-accent underline-offset-4 hover:text-muted" href={"/projects/" + project.slug}>
                   {project.title} <span aria-hidden="true" className="ml-2">→</span>
                 </Link>
               </li>
