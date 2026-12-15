@@ -18,6 +18,23 @@ describe("page SEO metadata", () => {
     assert.equal(metadata.alternates?.canonical, "/projects/sample-project");
     assert.equal(metadata.openGraph?.url, "https://tranngocduyanh.id.vn/projects/sample-project");
     assert.equal(metadata.openGraph && "type" in metadata.openGraph ? metadata.openGraph.type : undefined, "article");
+    assert.deepEqual(metadata.openGraph && "images" in metadata.openGraph ? metadata.openGraph.images : undefined, [
+      {
+        url: "https://tranngocduyanh.id.vn/images/duy-anh-open-graph.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Portrait of Duy Anh in a white shirt against a light background.",
+      },
+    ]);
+    assert.equal(metadata.twitter && "card" in metadata.twitter ? metadata.twitter.card : undefined, "summary_large_image");
+    assert.deepEqual(metadata.twitter?.images, [
+      {
+        url: "https://tranngocduyanh.id.vn/images/duy-anh-open-graph.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Portrait of Duy Anh in a white shirt against a light background.",
+      },
+    ]);
     assert.equal(metadata.description, "A truthful page summary.");
   });
 });
