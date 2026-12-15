@@ -2,8 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { EmptyCollection } from "@/components/content/empty-collection";
 import { SectionHeading } from "@/components/content/section-heading";
-import { Card } from "@/components/ui/card";
-import { Tag } from "@/components/ui/tag";
 
 const explorations = [
   {
@@ -29,44 +27,32 @@ const explorations = [
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1} className="main-content-target mx-auto max-w-site px-page">
-      <section aria-labelledby="home-title" className="grid min-h-[min(740px,calc(100svh-5rem))] items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8 lg:py-24">
-        <div className="relative z-10 max-w-reading">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Personal website</p>
-          <h1 className="mt-5 font-editorial text-5xl leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl" id="home-title">
-            Curious mind.<br />
-            <span className="italic text-accent-emphasis">Analytical thinking.</span>
+      <section aria-labelledby="home-title" className="home-introduction">
+        <div className="home-introduction-copy">
+          <p className="home-introduction-kicker">Notes & perspectives</p>
+          <h1 className="home-introduction-title" id="home-title">
+            Curious mind. Analytical thinking.
           </h1>
-          <div className="mt-7 max-w-xl space-y-3 text-base leading-8 text-muted sm:text-lg">
+          <div className="home-introduction-body">
             <p>Exploring the connections between Data, Business, and Technology.</p>
             <p>I am interested in understanding how things work, questioning assumptions, and turning ideas into meaningful work.</p>
-            <p>This is my personal space to document what I learn, what I build, what I believe, and how I grow along the way.</p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link className="primary-action inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent" href="/about">
-              More about me
-            </Link>
-            <Link className="inline-flex min-h-12 items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent-soft" href="/projects">
-              Explore projects
-            </Link>
-          </div>
+          <nav aria-label="Introduction" className="home-introduction-links">
+            <Link href="/about">More about me <span aria-hidden="true">↗</span></Link>
+            <Link href="/projects">Explore projects <span aria-hidden="true">↗</span></Link>
+          </nav>
         </div>
-        <div className="portrait-art-frame relative mx-auto aspect-[3/4] w-full max-w-[29rem] lg:ml-auto">
-          <svg aria-hidden="true" className="portrait-orbit absolute -inset-5 z-0 h-[calc(100%+2.5rem)] w-[calc(100%+2.5rem)] overflow-visible" fill="none" viewBox="0 0 440 560">
-            <path d="M 10 325 C 2 279 16 238 55 218 C 85 202 87 146 109 106 C 142 47 209 22 285 39 C 366 57 426 108 430 182 C 433 228 399 255 386 285 C 373 316 370 352 391 378" stroke="var(--accent)" strokeLinecap="round" strokeOpacity=".72" strokeWidth="1.6" />
-            <path d="M 423 46 L 427 56 L 437 60 L 427 64 L 423 74 L 419 64 L 409 60 L 419 56 Z" fill="var(--accent)" />
-          </svg>
-          <div className="absolute left-1/2 top-1/2 z-10 aspect-[4/5] w-[90%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[2rem] border border-border bg-surface">
-            <Image
-              alt="Portrait of Duy Anh wearing glasses and a white shirt"
-              className="origin-[50%_36%] scale-[1.3] object-cover object-[center_42%]"
-              fill
-              priority
-              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 42vw, 26rem"
-              src="/images/duy-anh-portrait-vertical.webp"
-            />
-            <span aria-hidden="true" className="portrait-art-overlay" />
-          </div>
-        </div>
+        <figure className="home-portrait">
+          <Image
+            alt="Portrait of Duy Anh wearing glasses and a white shirt"
+            className="home-portrait-image"
+            height={1250}
+            priority
+            sizes="(max-width: 767px) 90vw, (max-width: 1023px) 44vw, 25rem"
+            src="/images/duy-anh-portrait-vertical.webp"
+            width={1000}
+          />
+        </figure>
       </section>
 
       <section aria-labelledby="about-preview" className="editorial-wash my-6 px-6 py-12 sm:px-10 sm:py-14">
@@ -80,20 +66,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="exploring-title" className="py-16 sm:py-20">
+      <section aria-labelledby="exploring-title" className="home-explorations py-16 sm:py-20">
         <SectionHeading eyebrow="Questions, not credentials" id="exploring-title" title="Areas of exploration">
           <p className="max-w-sm text-sm leading-6 text-muted">An ongoing interest in understanding change and the opportunities it may create.</p>
         </SectionHeading>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="home-exploration-list">
           {explorations.map((item) => (
-            <Card className="flex min-h-56 flex-col" key={item.number}>
-              <span className="font-editorial text-sm italic text-accent-emphasis">{item.number}</span>
-              <h3 className="mt-5 font-editorial text-2xl">{item.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-6 text-muted">{item.description}</p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {item.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
+            <article className="home-exploration-item" key={item.number}>
+              <span aria-hidden="true" className="home-exploration-mark" />
+              <div className="home-exploration-copy">
+                <h3 className="home-exploration-title">{item.title}</h3>
+                <p className="home-exploration-description">{item.description}</p>
+                <p className="home-exploration-tags">{item.tags.join(" / ")}</p>
               </div>
-            </Card>
+            </article>
           ))}
         </div>
       </section>
