@@ -50,18 +50,21 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="portrait-art-frame relative mx-auto aspect-square w-full max-w-[27rem] lg:ml-auto">
-          <div className="relative size-full overflow-hidden rounded-[2rem] border border-border bg-surface">
+        <div className="portrait-art-frame relative mx-auto aspect-[3/4] w-full max-w-[29rem] lg:ml-auto">
+          <svg aria-hidden="true" className="portrait-orbit absolute -inset-5 z-0 h-[calc(100%+2.5rem)] w-[calc(100%+2.5rem)] overflow-visible" fill="none" viewBox="0 0 440 560">
+            <path d="M 10 325 C 2 279 16 238 55 218 C 85 202 87 146 109 106 C 142 47 209 22 285 39 C 366 57 426 108 430 182 C 433 228 399 255 386 285 C 373 316 370 352 391 378" stroke="var(--accent)" strokeLinecap="round" strokeOpacity=".72" strokeWidth="1.6" />
+            <path d="M 423 46 L 427 56 L 437 60 L 427 64 L 423 74 L 419 64 L 409 60 L 419 56 Z" fill="var(--accent)" />
+          </svg>
+          <div className="absolute left-1/2 top-1/2 z-10 aspect-[4/5] w-[90%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[2rem] border border-border bg-surface">
             <Image
               alt="Portrait of Duy Anh wearing glasses and a white shirt"
-              className="object-cover object-[center_30%]"
+              className="origin-[50%_36%] scale-[1.3] object-cover object-[center_42%]"
               fill
               priority
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"
-              src="/images/duy-anh-portrait-square.webp"
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 42vw, 26rem"
+              src="/images/duy-anh-portrait-vertical.webp"
             />
             <span aria-hidden="true" className="portrait-art-overlay" />
-            <span aria-hidden="true" className="portrait-art-marker" />
           </div>
         </div>
       </section>
