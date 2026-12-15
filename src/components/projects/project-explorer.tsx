@@ -76,7 +76,7 @@ export function ProjectExplorer({ projects }: { projects: ProjectCardData[] }) {
                 <StatusLabel status={project.status} />
               </div>
               <h2 className="mt-4 font-editorial text-2xl">
-                <Link className="rounded-sm decoration-accent underline-offset-4 hover:underline" href={"/projects/" + project.slug}>{project.title}</Link>
+                <Link className="rounded-sm text-accent-emphasis decoration-accent underline-offset-4 hover:underline" href={"/projects/" + project.slug}>{project.title}</Link>
               </h2>
               <p className="mt-3 flex-1 text-sm leading-6 text-muted">{project.description}</p>
               <div className="mt-5 flex flex-wrap gap-2">
@@ -96,7 +96,7 @@ export function ProjectExplorer({ projects }: { projects: ProjectCardData[] }) {
                   ))}
                 </ul>
               ) : null}
-              <Link className="mt-5 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-foreground underline decoration-accent underline-offset-4" href={"/projects/" + project.slug}>
+              <Link className="mt-5 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-foreground underline text-accent-emphasis decoration-accent underline-offset-4" href={"/projects/" + project.slug}>
                 Read project <span className="ml-2" aria-hidden="true">→</span>
               </Link>
             </Card>
@@ -108,7 +108,7 @@ export function ProjectExplorer({ projects }: { projects: ProjectCardData[] }) {
         </p>
       )}
       {selectedCategories.length > 0 ? (
-        <button className="mt-5 inline-flex min-h-11 items-center rounded-lg text-sm font-semibold underline decoration-accent underline-offset-4" onClick={() => setSelectedCategories([])} type="button">
+        <button className="mt-5 inline-flex min-h-11 items-center rounded-lg text-sm font-semibold underline text-accent-emphasis decoration-accent underline-offset-4" onClick={() => setSelectedCategories([])} type="button">
           Clear category filters
         </button>
       ) : null}

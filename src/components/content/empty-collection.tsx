@@ -13,7 +13,7 @@ export function EmptyCollection({ collection, description, href }: EmptyCollecti
       <p className="mt-2 max-w-prose text-sm leading-6 text-muted">{description}</p>
       {href ? (
         <Link
-          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-foreground underline decoration-accent underline-offset-4 transition-colors hover:text-muted"
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-foreground underline text-accent-emphasis decoration-accent underline-offset-4 transition-colors hover:text-muted"
           href={href}
         >
           Explore {collection}

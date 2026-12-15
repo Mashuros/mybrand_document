@@ -56,18 +56,18 @@ export function ThoughtExplorer({ thoughts }: { thoughts: ThoughtCardData[] }) {
                 <Tag>{formatLabel(thought.format)}</Tag>
               </div>
               <h2 className="mt-4 font-editorial text-2xl">
-                <Link className="rounded-sm decoration-accent underline-offset-4 hover:underline" href={"/thoughts/" + thought.slug}>{thought.title}</Link>
+                <Link className="rounded-sm text-accent-emphasis decoration-accent underline-offset-4 hover:underline" href={"/thoughts/" + thought.slug}>{thought.title}</Link>
               </h2>
               <p className="mt-3 flex-1 text-sm leading-6 text-muted">{thought.description}</p>
               {thought.tags?.length ? <div className="mt-5 flex flex-wrap gap-2">{thought.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div> : null}
               {thought.relatedProjects?.length ? (
                 <p className="mt-5 border-t border-border pt-4 text-xs text-muted">
                   Related project{thought.relatedProjects.length === 1 ? "" : "s"}: {thought.relatedProjects.map((project, index) => (
-                    <span key={project.slug}>{index > 0 ? ", " : ""}<Link className="font-medium text-foreground underline decoration-accent underline-offset-4" href={"/projects/" + project.slug}>{project.title}</Link></span>
+                    <span key={project.slug}>{index > 0 ? ", " : ""}<Link className="font-medium text-foreground underline text-accent-emphasis decoration-accent underline-offset-4" href={"/projects/" + project.slug}>{project.title}</Link></span>
                   ))}
                 </p>
               ) : null}
-              <Link className="mt-5 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-foreground underline decoration-accent underline-offset-4" href={"/thoughts/" + thought.slug}>
+              <Link className="mt-5 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-foreground underline text-accent-emphasis decoration-accent underline-offset-4" href={"/thoughts/" + thought.slug}>
                 Read thought <span className="ml-2" aria-hidden="true">→</span>
               </Link>
             </Card>

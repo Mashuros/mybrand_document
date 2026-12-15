@@ -40,7 +40,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   return (
     <main className="mx-auto max-w-site px-page py-14 sm:py-20">
 <nav aria-label="Breadcrumb" className="mb-10 text-sm text-muted">
-        <Link className="rounded-sm underline decoration-accent underline-offset-4 hover:text-foreground" href="/projects">Projects</Link>
+        <Link className="rounded-sm underline text-accent-emphasis decoration-accent underline-offset-4 hover:text-foreground" href="/projects">Projects</Link>
         <span aria-hidden="true" className="mx-2">/</span>
         <span aria-current="page">{metadata.title}</span>
       </nav>
@@ -87,8 +87,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
       {(metadata.repositoryUrl || metadata.demoUrl) ? (
         <nav aria-label="Project links" className="mt-10 flex flex-wrap gap-3 border-t border-border pt-6">
-          {metadata.repositoryUrl ? <Link className="inline-flex min-h-11 items-center rounded-lg underline decoration-accent underline-offset-4" href={metadata.repositoryUrl} rel="noreferrer" target="_blank">Repository <span className="ml-2" aria-hidden="true">↗</span></Link> : null}
-          {metadata.demoUrl ? <Link className="inline-flex min-h-11 items-center rounded-lg underline decoration-accent underline-offset-4" href={metadata.demoUrl} rel="noreferrer" target="_blank">Live demo <span className="ml-2" aria-hidden="true">↗</span></Link> : null}
+          {metadata.repositoryUrl ? <Link className="inline-flex min-h-11 items-center rounded-lg underline text-accent-emphasis decoration-accent underline-offset-4" href={metadata.repositoryUrl} rel="noreferrer" target="_blank">Repository <span className="ml-2" aria-hidden="true">↗</span></Link> : null}
+          {metadata.demoUrl ? <Link className="inline-flex min-h-11 items-center rounded-lg underline text-accent-emphasis decoration-accent underline-offset-4" href={metadata.demoUrl} rel="noreferrer" target="_blank">Live demo <span className="ml-2" aria-hidden="true">↗</span></Link> : null}
         </nav>
       ) : null}
     </main>

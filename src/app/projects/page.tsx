@@ -18,7 +18,7 @@ export default function ProjectsPage() {
         <h1 className="mt-4 font-editorial text-5xl leading-tight sm:text-6xl">Projects</h1>
         <p className="mt-5 text-lg leading-8 text-muted">Work and experiments across data, technology, business, and research.</p>
       </header>
-      <section aria-label="Project collection" className="mt-12 border-t border-border pt-8 sm:mt-16">
+      <section aria-label="Project collection" className="editorial-wash mt-12 px-6 py-8 sm:mt-16 sm:px-10 sm:py-10">
         <ProjectExplorer projects={projects} />
       </section>
     </main>
