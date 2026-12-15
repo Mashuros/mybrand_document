@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { filterByAnyCategory, formatDate, formatLabel } from "./presentation.ts";
+import { filterByAnyCategory, formatDate, formatLabel, formatMonthYear } from "./presentation.ts";
 
 describe("content presentation helpers", () => {
   it("matches projects in any selected category and returns all when none are selected", () => {
@@ -24,5 +24,9 @@ describe("content presentation helpers", () => {
   it("formats category and date labels in English", () => {
     assert.equal(formatLabel("technology-ai"), "Technology AI");
     assert.equal(formatDate("2026-12-12"), "December 12, 2026");
+  });
+
+  it("formats journey milestones at month and year precision", () => {
+    assert.equal(formatMonthYear("2024-09-01"), "September 2024");
   });
 });

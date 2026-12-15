@@ -14,6 +14,14 @@ export function formatDate(value: string): string {
   });
 }
 
+export function formatMonthYear(value: string): string {
+  return new Date(value + "T00:00:00Z").toLocaleDateString("en", {
+    year: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+}
+
 export function filterByAnyCategory<T extends { categories: string[] }>(
   entries: T[],
   selectedCategories: string[],

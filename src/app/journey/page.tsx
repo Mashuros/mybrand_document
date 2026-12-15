@@ -4,7 +4,7 @@ import { EmptyCollection } from "@/components/content/empty-collection";
 import { Card } from "@/components/ui/card";
 import { Tag } from "@/components/ui/tag";
 import { getJourney, getPublishedBySlug } from "@/lib/content/loader";
-import { formatDate, formatLabel } from "@/lib/content/presentation";
+import { formatMonthYear, formatLabel } from "@/lib/content/presentation";
 import { renderMdx } from "@/lib/content/render-mdx";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -47,7 +47,7 @@ export default async function JourneyPage() {
               <span aria-hidden="true" className="absolute -left-[calc(1.5rem+5px)] top-7 size-2.5 rounded-full border-2 border-background bg-accent-emphasis" />
               <Card>
                 <div className="flex flex-wrap items-center gap-3">
-                  <time className="text-sm text-muted" dateTime={entry.metadata.date}>{formatDate(entry.metadata.date)}</time>
+                  <time className="text-sm text-muted" dateTime={entry.metadata.date}>{formatMonthYear(entry.metadata.date)}</time>
                   <Tag>{formatLabel(entry.metadata.type)}</Tag>
                   {entry.metadata.organization ? <span className="text-sm text-muted">{entry.metadata.organization}</span> : null}
                 </div>
